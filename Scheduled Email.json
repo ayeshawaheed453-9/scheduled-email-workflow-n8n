@@ -1,0 +1,74 @@
+{
+  "name": "Scheduled Email",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "92f12bd1-073c-423f-b0a4-0ae033a9a030",
+      "name": "Every Day at 9:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "ayeshawaheed453@gmail.com",
+        "subject": "Your Daily Workout",
+        "emailType": "text",
+        "message": "Good morning! Here is today's workout:\n\n1. Warm-up: 5 min light jog or jumping jacks\n2. Push-ups: 3 sets of 12\n3. Squats: 3 sets of 15\n4. Plank: 3 x 45 seconds\n5. Lunges: 3 sets of 10 per leg\n6. Cool-down: 5 min stretching\n\nStay hydrated and keep it consistent!",
+        "options": {}
+      },
+      "id": "db7e392f-777a-4ada-a956-5752db17f5c8",
+      "name": "Send Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        0
+      ],
+      "webhookId": "9cb0efad-a934-4ee8-bc29-dd1e0261cc08",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "tXt32hcidpNVN9zZ",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Every Day at 9:00": {
+      "main": [
+        [
+          {
+            "node": "Send Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "339159be-a7ac-4422-87e4-85ac889df763",
+  "meta": {
+    "instanceId": "52eb6aaa65f6dbe77f3ad906ad26ada691aa20d471eb8008d0715886d1f5a7c7"
+  },
+  "nodeGroups": [],
+  "id": "QqXEgjcDF7vE9NeS",
+  "tags": []
+}
